@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bookforge"
+version = "0.1.0"
+description = "Interactive counseling harness for generating print-ready HTML books (A4 fixed pages, 400 tone-and-manner themes, overflow verification, PDF export, Codex image integration)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "phyten" }]
+keywords = ["book", "textbook", "html", "pdf", "agent-skills", "claude-code", "codex"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+bookforge = "bookforge.__main__:main"
+
+[tool.setuptools]
+packages = ["bookforge"]
+
+[tool.setuptools.package-data]
+bookforge = ["data/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
