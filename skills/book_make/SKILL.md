@@ -5,13 +5,22 @@ description: "対話カウンセリングで要件を固め、印刷/PDF対応�
 
 # book_make — カウンセリング型ブック生成
 
-HTML（A4等の固定ページ・印刷/PDF対応）の書籍・教科書・冊子を、**カウンセリング → 骨組み生成 → 執筆 → 溢れ検査 → PDF** の一本道で作る skill。ハーネスは Python パッケージ `bookforge`。
+HTML（A4等の固定ページ・印刷/PDF対応）の書籍・教科書・冊子を、**カウンセリング → 骨組み生成 → 執筆 → 溢れ検査 → PDF** の一本道で作る skill。ハーネスは Python パッケージ `bookforge`（標準ライブラリのみ・場所非依存）。
 
+## STEP -1｜ハーネス解決（場所非依存・冪等）
+
+この skill はリポジトリの clone 位置に依存しない。最初に 1 回だけ以下を実行:
+
+```bash
+python3 -c "import bookforge" 2>/dev/null || \
+  python3 -m pip install --user -q "git+https://github.com/phyten/bookforge"
 ```
-前提: git clone 済みの ~/development/bookforge が実体。コマンドはすべて
-      cd ~/development/bookforge && python3 -m bookforge <subcommand>
-      （pip install -e . 済みなら `bookforge <subcommand>` でも可）
-```
+
+以降、**どのディレクトリからでも** `python3 -m bookforge <subcommand>` が使える。
+
+- pip が使えない環境のフォールバック: `uvx --from git+https://github.com/phyten/bookforge bookforge <subcommand>`（インストール不要・毎回この形で呼ぶ）
+- ハーネスの更新: `python3 -m pip install --user -q --upgrade --force-reinstall "git+https://github.com/phyten/bookforge"`
+- 開発中の local checkout があるならそれを優先してよい（`pip install -e .`）
 
 ## Golden Path（この5手で完成）
 
@@ -85,7 +94,6 @@ HTML（A4等の固定ページ・印刷/PDF対応）の書籍・教科書・冊�
 ## STEP 2｜config と骨組み生成
 
 ```bash
-cd ~/development/bookforge
 python3 -m bookforge init-config --out /path/to/book.config.json  # 雛形
 # カウンセリング結果で title/subtitle/audience/mode/paper/theme/chapters... を埋める
 python3 -m bookforge scaffold --config /path/to/book.config.json --out /path/to/book.html

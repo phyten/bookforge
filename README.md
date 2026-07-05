@@ -16,15 +16,28 @@
 
 ## インストール
 
+### 推奨: npx skills（skill だけ入れる・場所非依存）
+
 ```bash
-git clone https://github.com/phyten/bookforge.git ~/development/bookforge
-cd ~/development/bookforge
+npx -y skills add phyten/bookforge --all --global
+```
 
-# Agent Skills を導入（~/.agents/skills + ~/.claude/skills に symlink）
-./scripts/install_skills.sh
+Python ハーネスは **skill が初回実行時に自動解決**する（`pip install --user git+https://github.com/phyten/bookforge`、冪等）。clone もパス設定も不要。
 
-# CLI を使う場合（任意）
-pip install -e ".[dev]" && pytest   # 32 tests
+### 手動（開発者向け）
+
+```bash
+git clone https://github.com/phyten/bookforge.git && cd bookforge
+./scripts/install_skills.sh      # ~/.agents/skills + ~/.claude/skills に symlink
+pip install -e ".[dev]" && pytest  # 32 tests
+```
+
+### CLI だけ使う
+
+```bash
+pip install "git+https://github.com/phyten/bookforge"   # → bookforge / python3 -m bookforge
+# または zero-install:
+uvx --from git+https://github.com/phyten/bookforge bookforge moods
 ```
 
 ## Skills（接頭語 `book_`）

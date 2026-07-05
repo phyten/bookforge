@@ -7,8 +7,10 @@ description: "bookforge 製（または固定ページ設計の）HTML ブック
 
 固定ページ HTML の**品質保証（ページ溢れゼロ）と PDF 納品**だけを行う skill。
 
-```
-前提: cd ~/development/bookforge && python3 -m bookforge <subcommand>
+```bash
+# ハーネス解決（場所非依存・冪等。以降どこからでも python3 -m bookforge が使える）
+python3 -c "import bookforge" 2>/dev/null || \
+  python3 -m pip install --user -q "git+https://github.com/phyten/bookforge"
 ```
 
 ## Golden Path

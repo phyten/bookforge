@@ -7,8 +7,10 @@ description: "bookforge の400種トンマナ（8 mood x 10 パレット x 5 書
 
 書籍生成（book_make）とは独立に、400 種のトーン&マナーを視覚的に探索する skill。
 
-```
-前提: cd ~/development/bookforge && python3 -m bookforge <subcommand>
+```bash
+# ハーネス解決（場所非依存・冪等。以降どこからでも python3 -m bookforge が使える）
+python3 -c "import bookforge" 2>/dev/null || \
+  python3 -m pip install --user -q "git+https://github.com/phyten/bookforge"
 ```
 
 ## Golden Path

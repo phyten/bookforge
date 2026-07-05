@@ -17,7 +17,10 @@ description: "書籍の表紙・挿絵を Codex の $imagegen で生成して挿
 ## Claude からの非同期パターン（推奨フロー）
 
 ```bash
-cd ~/development/bookforge
+# 初回のみ: ハーネス解決（場所非依存・冪等）
+python3 -c "import bookforge" 2>/dev/null || \
+  python3 -m pip install --user -q "git+https://github.com/phyten/bookforge"
+
 python3 -m bookforge img "和紙質感の抽象背景、藍色基調、文字なし、余白多め" \
   --out /path/to/book-assets/cover.png --size 1536x1024 --background
 # → 🚀 background job 20260703-031500-ab12cd (pid xxxxx)
